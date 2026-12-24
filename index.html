@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymFlow Pro - Midnight Luxury</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-grad: radial-gradient(circle at 18% 0%, rgba(212, 175, 55, 0.14), transparent 42%),
+                 radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.08), transparent 45%),
+                 #090b10;
+      --card: rgba(18, 22, 32, 0.86);
+      --card-2: rgba(28, 34, 48, 0.82);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(248, 250, 252, 0.1);
+      --gold: #e5b84b;
+      --gold-soft: rgba(229, 184, 75, 0.16);
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --ok-fg: #6ee7b7;
+      --warn-bg: rgba(244, 63, 94, 0.18);
+      --warn-fg: #fda4af;
+    }
+
+    body.light-luxury {
+      --bg: #f6f4ef;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(180, 136, 36, 0.12), transparent 45%),
+                 #f6f4ef;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-2: #f1ede4;
+      --ink: #111827;
+      --muted: #5b6472;
+      --line: rgba(17, 24, 39, 0.1);
+      --gold: #b47b16;
+      --gold-soft: rgba(180, 123, 22, 0.12);
+      --ok-bg: #dcfce7;
+      --ok-fg: #15803d;
+      --warn-bg: #ffe4e6;
+      --warn-fg: #be123c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-grad);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans Bengali", sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 12px 18px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #8a5a08);
+      color: #090b10; font-weight: 800; font-size: 1.05rem;
+      display: grid; place-items: center;
+    }
+    .brand-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1;
+    }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+
+    .nav-pills {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      background: var(--card-2); padding: 5px; border-radius: 16px; border: 1px solid var(--line);
+    }
+    .nav-pill {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-pill.active { background: var(--gold); color: #090b10; }
+
+    .btn {
+      border: 1px solid var(--line); border-radius: 13px; padding: 9px 14px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--card-2); color: var(--ink);
+    }
+    .btn-gold { background: var(--gold); color: #090b10; border-color: transparent; }
+    .btn-rose { background: #e11d48; color: #fff; border-color: transparent; }
+    .btn-emerald { background: #10b981; color: #06281e; border-color: transparent; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--card), rgba(229, 184, 75, 0.08));
+      border: 1px solid var(--line); border-radius: 26px; padding: 24px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center;
+    }
+    .hero h1 { font-family: "Cormorant Garamond", serif; font-size: 2rem; line-height: 1.1; margin-bottom: 8px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+    }
+    .stat-k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .stat-v { font-size: 1.55rem; font-weight: 800; color: var(--gold); margin-top: 6px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-title { font-size: 0.96rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .muted { font-size: 0.82rem; color: var(--muted); }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+    .field, .select, .textarea {
+      width: 100%; background: var(--card-2); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px;
+      font-size: 0.85rem; font-family: inherit; outline: none;
+    }
+    .field:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
+
+    .row {
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 15px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+
+    .tag { padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .tag-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn-fg); }
+
+    .mod-btn {
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 18px;
+      padding: 14px; text-align: left; color: var(--ink); cursor: pointer;
+    }
+    .mod-btn:hover { border-color: var(--gold); background: var(--gold-soft); }
+
+    .switch-btn {
+      width: 52px; height: 28px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(244, 63, 94, 0.28); position: relative; cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease; flex-shrink: 0;
+    }
+    .switch-btn::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 50%; background: #fda4af; transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .switch-btn.on {
+      background: rgba(16, 185, 129, 0.28); border-color: #10b981;
+    }
+    .switch-btn.on::after {
+      transform: translateX(24px); background: #6ee7b7;
+    }
+
+    .tab-strip {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      background: var(--card-2); padding: 6px; border-radius: 15px; border: 1px solid var(--line);
+    }
+    .tab-chip {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-chip.active { background: var(--gold); color: #090b10; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 120;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 24px; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+      background: var(--gold); color: #090b10; padding: 10px 18px; border-radius: 999px;
+      font-weight: 800; font-size: 0.84rem; opacity: 0; transition: all 0.2s ease; pointer-events: none; z-index: 250;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: radial-gradient(circle at 50% 35%, rgba(229, 184, 75, 0.16), transparent 55%), #090b10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    #intro-splash.slide-out {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .splash-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--gold), #8a5a08);
+      color: #090b10;
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 40px rgba(229, 184, 75, 0.28);
+      animation: slideUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .splash-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+      animation: slideUpIn 0.65s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .splash-line {
+      width: 150px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+    .splash-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, var(--gold), #fff7d6);
+      animation: splashSweep 0.9s ease-in-out infinite;
+    }
+
+    @keyframes slideUpIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashSweep {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(250%); }
+    }
+
+    #view > * {
+      animation: slideUpIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #view > *:nth-child(2) { animation-delay: 0.07s; }
+    #view > *:nth-child(3) { animation-delay: 0.14s; }
+
+    .slider-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide-item {
+      min-width: 100%;
+      padding: 26px 24px;
+      background: linear-gradient(135deg, var(--card), rgba(229, 184, 75, 0.1));
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .slide-item h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .slider-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .slider-dot.active {
+      width: 24px;
+      background: var(--gold);
+    }
+
+    @media (max-width: 760px) {
+      .hero, .grid-2, .stats, .slide-item { grid-template-columns: 1fr; }
+      .nav-pills { width: 100%; justify-content: space-between; }
+      .nav-pill { padding: 7px 9px; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="intro-splash" aria-hidden="true">
+    <div class="splash-badge" id="splash-badge">GF</div>
+    <div class="splash-title" id="splash-title">GYMFLOW PRO</div>
+    <div class="splash-line"></div>
+  </div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" id="brand-badge">GF</div>
+        <div>
+          <div class="brand-name" id="brand-name">GYMFLOW PRO</div>
+          <div class="brand-sub">Midnight Luxury Member Portal</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" id="nav-pills">
+        <button class="nav-pill active" data-tab="home" type="button">Home</button>
+        <button class="nav-pill" data-tab="member" type="button">Member</button>
+        <button class="nav-pill" data-tab="routine" type="button">Routine</button>
+        <button class="nav-pill" data-tab="notice" type="button">Notice</button>
+        <button class="nav-pill" data-tab="notifications" type="button">Alerts</button>
+      </nav>
+
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-gold" id="admin-btn" type="button">Admin</button>
+      </div>
+    </header>
+
+    <main id="view" class="stack"></main>
+  </div>
+
+  <!-- PIN Modal -->
+  <div class="modal-bg" id="pin-modal">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="card-title"><span>Owner / Staff PIN</span><button class="btn" id="close-pin" type="button">✕</button></div>
+      <input class="field" id="pin-input" type="password" inputmode="numeric" placeholder="Enter PIN" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn" id="cancel-pin" type="button">Cancel</button>
+        <button class="btn btn-gold" id="submit-pin" type="button">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module Modal -->
+  <div class="modal-bg" id="mod-modal">
+    <div class="modal-box">
+      <div class="card-title"><span id="mod-title">Module</span><button class="btn" id="close-mod" type="button">✕</button></div>
+      <div id="mod-body" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-bg" id="qr-modal">
+    <div class="modal-box" style="max-width:330px;text-align:center;">
+      <div class="card-title"><span id="qr-title">QR Pass</span><button class="btn" id="close-qr" type="button">✕</button></div>
+      <div id="qr-body" class="stack" style="align-items:center;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "gymflow_pro_luxury_v1";
+    const DEFAULT_STATE = {
+      theme: "dark",
+      adminPin: "1234",
+      staffPin: "5678",
+      gymName: "GYMFLOW PRO",
+      logoText: "GF",
+      currency: "BDT",
+      tagline: "Discipline & consistency build real strength — every session counts.",
+      aboutGym: "Modern equipment, clean training floor, and structured weekly guidance for every member.",
+      heroSlides: [
+        {
+          title: "আধুনিক ফিটনেস ও গাইডেন্স",
+          sub: "অভিজ্ঞ ট্রেনার, পরিষ্কার ফ্লোর এবং নির্ধারিত শিফট টাইমিং।",
+          desc: "সকাল ও সন্ধ্যা পুরুষদের এবং দুপুরে নারীদের জন্য আলাদা শিফট।"
+        },
+        {
+          title: "স্মার্ট মেম্বারশিপ পোর্টাল",
+          sub: "QR পাস, উপস্থিতি, বকেয়া ও নোটিশ—সব এক জায়গায়।",
+          desc: "নিজের আইডি বা মোবাইল নম্বর দিয়ে দ্রুত স্ট্যাটাস দেখুন।"
+        }
+      ],
+      timings: [
+        { label: "Morning (Male)", time: "6:00 AM - 1:00 PM" },
+        { label: "Afternoon (Female)", time: "1:00 PM - 5:00 PM" },
+        { label: "Evening (Male)", time: "5:00 PM - 12:00 AM" }
+      ],
+      routine: [
+        { day: "Saturday", focus: "Chest & Triceps", timing: "6:00 AM - 12:00 AM" },
+        { day: "Sunday", focus: "Back & Biceps", timing: "6:00 AM - 12:00 AM" },
+        { day: "Monday", focus: "Legs & Core", timing: "6:00 AM - 12:00 AM" },
+        { day: "Tuesday", focus: "Shoulders & Abs", timing: "6:00 AM - 12:00 AM" },
+        { day: "Wednesday", focus: "Arms & Cardio", timing: "6:00 AM - 12:00 AM" },
+        { day: "Thursday", focus: "Full Body Conditioning", timing: "6:00 AM - 12:00 AM" },
+        { day: "Friday", focus: "Weekly Off / Recovery", timing: "Closed" }
+      ],
+      dietPlans: [
+        { goal: "Fat Loss", meals: "সকাল: ২টি ডিম + ওটস | দুপুর: গ্রিল চিকেন + সালাদ | রাত: মাছ/সবজি" },
+        { goal: "Bulking", meals: "সকাল: ৩টি ডিম + কলা + দুধ | দুপুর: ভাত + চিকেন + ডাল | রাত: ভাত/রুটি + প্রোটিন" }
+      ],
+      trainers: [
+        { name: "Coach Hasan", shift: "Morning (Male)", specialty: "Strength & Fat Loss" },
+        { name: "Coach Tania", shift: "Afternoon (Female)", specialty: "Fitness & Toning" }
+      ],
+      ptBookings: [],
+      expenses: [],
+      receipts: [],
+      auditLogs: [],
+      blockedDevices: [],
+      devicesList: [
+        {
+          id: localStorage.getItem("gymflow_device_id") || "DEV-LOCAL",
+          name: "This Device",
+          installed: true,
+          location: "Fatullah, Narayanganj",
+          lastSeen: new Date().toLocaleString("en-BD")
+        }
+      ],
+      notices: [{ id: "n-1", title: "New Treadmill Batch", body: "Two commercial treadmills are now live.", date: "2026-12-20" }],
+      members: [
+        {
+          id: "GM-101", name: "Rafi Ahmed", phone: "01711223344", packageName: "Monthly",
+          monthlyFee: 1000, daysLeft: 18, attendanceDays: 22, joined: "2026-01-05",
+          weightKg: 72, heightCm: 173, fees: { "2026-01": "paid", "2026-03": "due" }
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) } : structuredClone(DEFAULT_STATE);
+      } catch (_) { return structuredClone(DEFAULT_STATE); }
+    }
+
+    let state = loadState();
+    let currentTab = "home";
+    let isAdmin = false;
+    let activeMod = null;
+    let role = "owner";
+    let query = "";
+    const feeKey = "2026-01";
+    let heroSlide = 0;
+    let heroTimer = null;
+    let bookingTrainer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (c) => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function bmi(w, h) {
+      const kg = Number(w || 0), cm = Number(h || 0);
+      if (!kg || !cm) return "N/A";
+      const m = cm / 100;
+      return (kg / (m * m)).toFixed(1);
+    }
+
+    function waLink(phone, text) {
+      const clean = String(phone || "").replace(/\D/g, "");
+      const num = clean.startsWith("88") ? clean : clean.startsWith("0") ? "88" + clean : clean;
+      return `https://wa.me/${num}?text=${encodeURIComponent(text || "")}`;
+    }
+
+    function openQr(m) {
+      document.getElementById("qr-title").textContent = `${m.name} (${m.id})`;
+      document.getElementById("qr-body").innerHTML = `
+        <div style="background:#fff;padding:12px;border-radius:16px;display:inline-block;">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent("GYMFLOW:" + m.id)}" alt="QR Code" width="180" height="180" style="display:block;" />
+        </div>
+        <div class="muted">${esc(m.phone)} • ${esc(m.packageName)}</div>
+      `;
+      document.getElementById("qr-modal").classList.add("open");
+    }
+
+    function detectDeviceType() {
+      const ua = navigator.userAgent || "";
+      if (/android/i.test(ua)) return "Android Phone";
+      if (/iphone|ipad|ipod/i.test(ua)) return "iPhone / iPad";
+      if (/windows/i.test(ua)) return "Windows PC";
+      if (/mac/i.test(ua)) return "Mac";
+      return "Web Browser";
+    }
+
+    function getDeviceId() {
+      let id = localStorage.getItem("gymflow_device_id");
+      if (!id) {
+        id = "DEV-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        localStorage.setItem("gymflow_device_id", id);
+      }
+      return id;
+    }
+
+    function logDeviceAccess(isInstalledEvent = false) {
+      const id = getDeviceId();
+      const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+      const nowBd = new Date().toLocaleString("en-BD", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+      });
+      state.devicesList = Array.isArray(state.devicesList) ? state.devicesList : [];
+      let dev = state.devicesList.find((d) => d.id === id);
+      const installedNow = isInstalledEvent || isStandalone || navigator.standalone === true;
+      if (dev) {
+        dev.lastSeen = nowBd;
+        dev.type = dev.type || detectDeviceType();
+        if (installedNow) dev.installed = true;
+      } else {
+        state.devicesList.unshift({
+          id,
+          name: `${detectDeviceType()} User`,
+          type: detectDeviceType(),
+          installed: installedNow,
+          location: "Bangladesh",
+          lastSeen: nowBd
+        });
+      }
+      saveState();
+    }
+
+    window.addEventListener("appinstalled", () => {
+      logDeviceAccess(true);
+      toast("App installation logged in Device Control");
+    });
+
+    function printReceiptPopup(r) {
+      const win = window.open("", "_blank", "width=420,height=600");
+      if (!win) { toast("Allow popups to reprint receipt"); return; }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html><head><title>Receipt ${esc(r.no)}</title>
+        <style>
+          body{font-family:Inter,Arial,sans-serif;padding:24px;color:#111;}
+          .box{border:2px solid #111;border-radius:12px;padding:18px;}
+          h2{margin:0 0 4px;} .muted{color:#555;font-size:13px;}
+          .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ccc;}
+          .total{font-size:18px;font-weight:800;margin-top:12px;display:flex;justify-content:space-between;}
+          button{margin-top:16px;padding:10px 16px;font-weight:700;cursor:pointer;width:100%;}
+          @media print { button { display:none; } }
+        </style></head><body>
+        <div class="box">
+          <h2>${esc(state.gymName)}</h2>
+          <div class="muted">Official Payment Receipt (Reprint)</div>
+          <hr/>
+          <div class="row"><span>Receipt No:</span><strong>${esc(r.no)}</strong></div>
+          <div class="row"><span>Date:</span><strong>${esc(r.date || "-")}</strong></div>
+          <div class="row"><span>Member:</span><strong>${esc(r.memberName)} (${esc(r.memberId || "-")})</strong></div>
+          <div class="row"><span>Month(s):</span><strong>${esc(r.month)}</strong></div>
+          <div class="row"><span>Method:</span><strong>${esc(r.method)}</strong></div>
+          <div class="total"><span>Total Paid:</span><span>${esc(r.total)} ${esc(state.currency)}</span></div>
+        </div>
+        <button onclick="window.print()">Print / Save PDF</button>
+        </body></html>
+      `);
+      win.document.close();
+    }
+
+    function render() {
+      document.body.classList.toggle("light-luxury", state.theme === "light");
+      document.getElementById("brand-badge").textContent = state.logoText || "GF";
+      document.getElementById("brand-name").textContent = state.gymName || "GYMFLOW PRO";
+      document.querySelectorAll("#nav-pills .nav-pill").forEach((b) => b.classList.toggle("active", b.dataset.tab === currentTab));
+
+      const view = document.getElementById("view");
+      const currentDevId = getDeviceId();
+      const isCurrentBlocked = Array.isArray(state.blockedDevices) && state.blockedDevices.includes(currentDevId);
+      if (isCurrentBlocked) {
+        view.innerHTML = `
+          <section class="card" style="text-align:center;align-items:center;padding:36px 20px;border-color:#e11d48;">
+            <div style="width:56px;height:56px;border-radius:16px;background:rgba(244,63,94,0.18);color:#fda4af;display:grid;place-items:center;font-size:1.5rem;font-weight:800;">!</div>
+            <h2 style="font-size:1.35rem;color:#fda4af;">Access Blocked</h2>
+            <p class="muted" style="max-width:380px;">This device (${esc(currentDevId)}) has been blocked by the administrator. You cannot access ${esc(state.gymName)} from this device.</p>
+            <div style="display:flex;gap:8px;width:100%;max-width:340px;margin-top:8px;">
+              <input class="field" id="unblock-pin" type="password" inputmode="numeric" placeholder="Owner or Staff PIN to unblock" />
+              <button class="btn btn-emerald" id="unblock-go" type="button">Unblock</button>
+            </div>
+          </section>
+        `;
+        document.getElementById("unblock-go").onclick = () => {
+          const pin = document.getElementById("unblock-pin").value.trim();
+          if (pin === state.adminPin || pin === state.staffPin) {
+            state.blockedDevices = state.blockedDevices.filter((x) => x !== currentDevId);
+            saveState();
+            toast(pin === state.adminPin ? "Unblocked by Owner PIN" : "Unblocked by Staff PIN");
+            render();
+          } else {
+            toast("Invalid Owner or Staff PIN");
+          }
+        };
+        return;
+      }
+
+      const dueCount = state.members.filter((m) => (m.fees && m.fees[feeKey]) !== "paid").length;
+
+      if (isAdmin) {
+        if (activeMod) {
+          renderModulePage(view);
+          return;
+        }
+        const isOwner = role === "owner";
+        const inc = state.receipts.reduce((s, r) => s + Number(r.total || 0), 0);
+        const exp = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+        const expiring = state.members.filter((m) => Number(m.daysLeft ?? 0) <= 5 || (m.fees && m.fees[feeKey]) !== "paid");
+        view.innerHTML = `
+          <section class="card">
+            <div class="card-title">
+              <span>${isOwner ? "Owner Console" : "Staff Console"} <span class="tag tag-ok">${role.toUpperCase()}</span></span>
+              <button class="btn btn-rose" id="lock-btn" type="button">Lock</button>
+            </div>
+            <div class="stats">
+              <div class="stat"><div class="stat-k">Members</div><div class="stat-v">${state.members.length}</div></div>
+              <div class="stat"><div class="stat-k">Due / Expiring</div><div class="stat-v">${expiring.length}</div></div>
+              <div class="stat"><div class="stat-k">${isOwner ? "Net Profit" : "Receipts"}</div><div class="stat-v">${isOwner ? `${inc - exp} ${esc(state.currency)}` : state.receipts.length}</div></div>
+            </div>
+            <div class="stack">
+              <button class="mod-btn" data-mod="members" type="button"><strong>Members &amp; Check-in</strong><div class="muted">Add, Remove &amp; QR/Roll attendance</div></button>
+              <button class="mod-btn" data-mod="fees" type="button"><strong>Fees, Receipts &amp; Due</strong><div class="muted">Step-by-step switch, history &amp; WhatsApp (${expiring.length})</div></button>
+              <button class="mod-btn" data-mod="pt" type="button"><strong>PT Booking &amp; Trainers</strong><div class="muted">${state.ptBookings.length} bookings • Edit PT names</div></button>
+              <button class="mod-btn" data-mod="content" type="button"><strong>Gym Content &amp; Notices</strong><div class="muted">${isOwner ? "Notices, Routine, Timings & About" : "Live Notices"}</div></button>
+              ${isOwner ? `
+                <button class="mod-btn" data-mod="accounting" type="button"><strong>Income &amp; Expense</strong><div class="muted">Profit ledger</div></button>
+                <button class="mod-btn" data-mod="system" type="button"><strong>System &amp; Security</strong><div class="muted">Devices, PIN, Logs, Backup &amp; Customizer</div></button>
+              ` : ""}
+            </div>
+          </section>
+        `;
+        document.getElementById("lock-btn").onclick = () => { isAdmin = false; activeMod = null; render(); };
+        view.querySelectorAll("[data-mod]").forEach((b) => { b.onclick = () => { activeMod = b.dataset.mod; render(); }; });
+        return;
+      }
+
+      if (currentTab === "home") {
+        if (bookingTrainer) {
+          const trObj = state.trainers.find((t) => t.name === bookingTrainer) || { name: bookingTrainer, shift: "", specialty: "" };
+          view.innerHTML = `
+            <section class="card stack">
+              <div class="card-title">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <button class="btn" id="pt-form-back" type="button">← Back</button>
+                  <span>Book Personal Training</span>
+                </div>
+                <span class="tag tag-ok">${esc(trObj.name)}</span>
+              </div>
+              <div class="row">
+                <div><strong>${esc(trObj.name)}</strong><div class="muted">${esc(trObj.shift)} • ${esc(trObj.specialty)}</div></div>
+              </div>
+              <label class="label">Your Name *</label>
+              <input class="field" id="ptf-name" placeholder="Enter your full name" />
+              <label class="label">Phone Number *</label>
+              <input class="field" id="ptf-phone" placeholder="017..." />
+              <label class="label">Preferred Shift / Time</label>
+              <input class="field" id="ptf-time" value="${esc(trObj.shift || "")}" placeholder="e.g. Morning 7:00 AM" />
+              <label class="label">Fitness Goal / Note</label>
+              <textarea class="textarea" id="ptf-note" rows="2" placeholder="Weight loss, muscle gain, injury note..."></textarea>
+              <button class="btn btn-gold" id="ptf-submit" type="button" style="justify-content:center;">Confirm PT Booking</button>
+            </section>
+          `;
+          document.getElementById("pt-form-back").onclick = () => { bookingTrainer = null; render(); };
+          document.getElementById("ptf-submit").onclick = () => {
+            const memberName = document.getElementById("ptf-name").value.trim();
+            const phone = document.getElementById("ptf-phone").value.trim();
+            const time = document.getElementById("ptf-time").value.trim();
+            const note = document.getElementById("ptf-note").value.trim();
+            if (!memberName || !phone) { toast("Name & Phone required"); return; }
+            state.ptBookings.unshift({
+              trainer: trObj.name,
+              memberName,
+              phone,
+              time,
+              note,
+              date: new Date().toISOString().slice(0, 10)
+            });
+            saveState();
+            bookingTrainer = null;
+            toast(`Booked ${trObj.name} successfully!`);
+            render();
+          };
+          return;
+        }
+        const customSlides = Array.isArray(state.heroSlides) && state.heroSlides.length >= 2
+          ? state.heroSlides
+          : DEFAULT_STATE.heroSlides;
+        const slides = [
+          {
+            title: state.gymName,
+            sub: state.tagline,
+            desc: state.aboutGym
+          },
+          customSlides[0],
+          customSlides[1]
+        ];
+        view.innerHTML = `
+          <section class="slider-wrap">
+            <div class="slider-track" id="hero-track" style="transform: translateX(-${heroSlide * 100}%);">
+              ${slides.map((sl) => `
+                <div class="slide-item">
+                  <div>
+                    <h1>${esc(sl.title)}</h1>
+                    <p class="muted" style="color:var(--ink);font-size:0.95rem;">${esc(sl.sub)}</p>
+                    <p class="muted" style="margin-top:8px;">${esc(sl.desc)}</p>
+                  </div>
+                  <div class="stats" style="grid-template-columns:1fr;">
+                    <div class="stat"><div class="stat-k">Members</div><div class="stat-v">${state.members.length}</div></div>
+                    <div class="grid-2">
+                      <div class="stat"><div class="stat-k">Due</div><div class="stat-v">${dueCount}</div></div>
+                      <div class="stat"><div class="stat-k">Notices</div><div class="stat-v">${state.notices.length}</div></div>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="slider-dots">
+              ${slides.map((_, i) => `<button class="slider-dot ${i === heroSlide ? "active" : ""}" data-slide="${i}" type="button" aria-label="Slide ${i + 1}"></button>`).join("")}
+            </div>
+          </section>
+          <div class="grid-2">
+            <section class="card stack">
+              <div class="card-title">Shift Timings</div>
+              ${state.timings.map((s) => `<div class="row"><strong>${esc(s.label)}</strong><span class="tag tag-ok">${esc(s.time)}</span></div>`).join("")}
+            </section>
+            <section class="card stack">
+              <div class="card-title">Trainers &amp; PT Booking</div>
+              ${state.trainers.map((tr) => `
+                <div class="row">
+                  <div><strong>${esc(tr.name)}</strong><div class="muted">${esc(tr.shift)} • ${esc(tr.specialty)}</div></div>
+                  <button class="btn btn-gold" data-pt="${esc(tr.name)}" type="button">Book PT</button>
+                </div>
+              `).join("")}
+            </section>
+          </div>
+        `;
+        view.querySelectorAll("[data-pt]").forEach((b) => {
+          b.onclick = () => { bookingTrainer = b.dataset.pt; render(); };
+        });
+        view.querySelectorAll("[data-slide]").forEach((d) => {
+          d.onclick = () => {
+            heroSlide = Number(d.dataset.slide);
+            const track = document.getElementById("hero-track");
+            if (track) track.style.transform = `translateX(-${heroSlide * 100}%)`;
+            view.querySelectorAll("[data-slide]").forEach((x, idx) => x.classList.toggle("active", idx === heroSlide));
+          };
+        });
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => {
+          if (currentTab !== "home" || isAdmin) return;
+          heroSlide = (heroSlide + 1) % slides.length;
+          const track = document.getElementById("hero-track");
+          if (track) track.style.transform = `translateX(-${heroSlide * 100}%)`;
+          document.querySelectorAll("[data-slide]").forEach((x, idx) => x.classList.toggle("active", idx === heroSlide));
+        }, 4200);
+      } else if (currentTab === "member") {
+        const q = query.trim().toLowerCase();
+        const matches = q
+          ? state.members.filter((m) => m.id.toLowerCase() === q || String(m.phone || "").trim().toLowerCase() === q)
+          : [];
+        view.innerHTML = `
+          <section class="card">
+            <div class="card-title">Search Member</div>
+            <input class="field" id="search-inp" value="${esc(query)}" placeholder="Enter exact Member ID (e.g. GM-101) or Phone Number..." autocomplete="off" />
+          </section>
+          ${!q ? `<div class="card muted">Enter your exact Member ID or Phone Number to view your pass (privacy protected).</div>` : matches.map((m) => {
+            const paid = (m.fees && m.fees[feeKey]) === "paid";
+            return `
+              <article class="card">
+                <div class="card-title">
+                  <div><strong>${esc(m.name)}</strong> <span class="muted">(${esc(m.id)} • ${esc(m.phone)})</span></div>
+                  <span class="tag ${paid ? "tag-ok" : "tag-warn"}">${paid ? "PAID" : "DUE"}</span>
+                </div>
+                <div class="grid-3">
+                  <div class="row"><div><div class="muted">Package</div><strong>${esc(m.packageName)}</strong></div></div>
+                  <div class="row"><div><div class="muted">Attendance</div><strong>${esc(m.attendanceDays ?? 0)}d</strong></div></div>
+                  <div class="row"><div><div class="muted">BMI</div><strong>${bmi(m.weightKg, m.heightCm)}</strong></div></div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn" data-qr="${esc(m.id)}" type="button">QR Pass</button>
+                  <a class="btn btn-emerald" href="${waLink(m.phone, `আসসালামু আলাইকুম ${m.name}, ${state.gymName}-এ আপনার ফি আপডেট দেখুন।`)}" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+              </article>
+            `;
+          }).join("") || `<div class="card muted">No exact match found. Check your Member ID or Phone Number.</div>`}
+        `;
+        const inp = document.getElementById("search-inp");
+        if (inp) { inp.oninput = (e) => { query = e.target.value; render(); }; inp.focus(); inp.setSelectionRange(query.length, query.length); }
+        view.querySelectorAll("[data-qr]").forEach((b) => { b.onclick = () => { const m = state.members.find((x) => x.id === b.dataset.qr); if (m) openQr(m); }; });
+      } else if (currentTab === "routine") {
+        view.innerHTML = `
+          <section class="card stack"><div class="card-title">Weekly Routine</div>${state.routine.map((r) => `<div class="row"><div><strong>${esc(r.day)}</strong> — ${esc(r.focus)}</div><span class="muted">${esc(r.timing)}</span></div>`).join("")}</section>
+          <section class="card stack"><div class="card-title">Diet Plans</div>${state.dietPlans.map((d) => `<div class="row"><div><strong style="color:var(--gold);">${esc(d.goal)}</strong><div class="muted">${esc(d.meals)}</div></div></div>`).join("")}</section>
+        `;
+      } else if (currentTab === "notice") {
+        view.innerHTML = `<section class="card stack"><div class="card-title">Notice Board</div>${state.notices.map((n) => `<div class="row"><div><strong>${esc(n.title)}</strong><div class="muted">${esc(n.body)}</div></div><span class="muted">${esc(n.date || "")}</span></div>`).join("")}</section>`;
+      } else {
+        const perm = ("Notification" in window) ? Notification.permission : "unsupported";
+        const tok = localStorage.getItem("gymflow_fcm_token") || "";
+        const alerts = Array.isArray(state.liveAlerts) ? state.liveAlerts : [];
+        view.innerHTML = `
+          <section class="card stack">
+            <div class="card-title">
+              <span>Push Alerts &amp; Service Worker</span>
+              <span class="tag ${perm === "granted" ? "tag-ok" : "tag-warn"}">${esc(perm.toUpperCase())}</span>
+            </div>
+            <div class="muted">Scope: ./firebase-messaging-sw.js • Icon: ./icon-192.png</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-gold" id="enable-push-btn" type="button">Enable Push</button>
+            </div>
+            ${tok ? `<div class="row" style="flex-direction:column;align-items:flex-start;gap:4px;"><span class="muted">FCM Token</span><code style="font-size:0.72rem;word-break:break-all;">${esc(tok)}</code></div>` : ""}
+            ${alerts.length ? alerts.map((a) => `<div class="row"><div><strong>${esc(a.title)}</strong><div class="muted">${esc(a.body)}</div></div><span class="muted">${esc(a.time || "")}</span></div>`).join("") : `<div class="muted">No new alerts.</div>`}
+          </section>
+        `;
+        const ep = document.getElementById("enable-push-btn");
+        if (ep) ep.onclick = () => {
+          if (typeof window.gymflowEnablePush === "function") window.gymflowEnablePush();
+          else toast("Messaging initializing...");
+        };
+      }
+    }
+
+    function renderModulePage(container) {
+      const isOwner = role === "owner";
+      const mod = activeMod;
+      const titles = {
+        members: "Members & Check-in",
+        fees: "Fees, Receipts & Due",
+        pt: "PT Booking & Trainers",
+        content: "Gym Content & Notices",
+        accounting: "Income & Expense",
+        system: "System & Security"
+      };
+
+      container.innerHTML = `
+        <section class="card stack">
+          <div class="card-title">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="btn" id="mod-back" type="button">← Back</button>
+              <span>${titles[mod] || "Module"}</span>
+            </div>
+            <span class="tag tag-ok">${role.toUpperCase()}</span>
+          </div>
+          <div id="mod-page-body" class="stack"></div>
+        </section>
+      `;
+      document.getElementById("mod-back").onclick = () => { activeMod = null; render(); };
+      const body = document.getElementById("mod-page-body");
+
+      if (mod === "members") {
+        let sub = "checkin";
+        let editingMemIdx = -1;
+        const draw = () => {
+          body.innerHTML = `
+            <div class="tab-strip">
+              <button class="tab-chip ${sub === "checkin" ? "active" : ""}" data-sub="checkin" type="button">QR / Roll Check-in</button>
+              <button class="tab-chip ${sub === "add" ? "active" : ""}" data-sub="add" type="button">Add Member</button>
+              <button class="tab-chip ${sub === "rem" ? "active" : ""}" data-sub="rem" type="button">Members List (${state.members.length})</button>
+            </div>
+            ${sub === "checkin" ? `
+              <div style="display:flex;gap:8px;">
+                <input class="field" id="ci-in" placeholder="Enter ID (GM-101) or phone..." />
+                <button class="btn btn-gold" id="ci-go" type="button">Check-in</button>
+              </div>
+              <div id="ci-out" class="muted"></div>
+            ` : sub === "add" ? `
+              <input class="field" id="m-name" placeholder="Full Name" />
+              <div class="grid-2"><input class="field" id="m-phone" placeholder="017..." /><input class="field" id="m-fee" type="number" value="1000" /></div>
+              <input class="field" id="m-loc" placeholder="Location / Address (e.g. Fatullah, Narayanganj)" />
+              <div class="grid-3"><input class="field" id="m-w" type="number" placeholder="Kg" /><input class="field" id="m-h" type="number" placeholder="Cm" /><input class="field" id="m-d" type="number" value="30" /></div>
+              <button class="btn btn-gold" id="m-add" type="button">Add Member</button>
+            ` : `
+              ${state.members.map((m, i) => editingMemIdx === i ? `
+                <div class="row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                  <input class="field" id="em-name" value="${esc(m.name)}" placeholder="Full Name" />
+                  <div class="grid-2">
+                    <input class="field" id="em-phone" value="${esc(m.phone)}" placeholder="Phone" />
+                    <input class="field" id="em-fee" type="number" value="${esc(m.monthlyFee || 1000)}" placeholder="Monthly Fee" />
+                  </div>
+                  <div class="grid-2">
+                    <input class="field" id="em-loc" value="${esc(m.location || "")}" placeholder="Location / Address" />
+                    <input class="field" id="em-days" type="number" value="${esc(m.daysLeft ?? 0)}" placeholder="Days Left" />
+                  </div>
+                  <div class="grid-2">
+                    <button class="btn btn-emerald" id="em-save" type="button" style="justify-content:center;">Save</button>
+                    <button class="btn" id="em-cancel" type="button" style="justify-content:center;">Cancel</button>
+                  </div>
+                </div>
+              ` : `
+                <div class="row">
+                  <div>
+                    <strong>${esc(m.name)} (${esc(m.id)})</strong>
+                    <div class="muted">${esc(m.phone)}${m.location ? " • " + esc(m.location) : ""} • ${esc(m.attendanceDays ?? 0)}d</div>
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <button class="btn" data-em="${i}" type="button">Edit</button>
+                    ${isOwner ? `<button class="btn btn-rose" data-dm="${i}" type="button">Remove</button>` : ""}
+                  </div>
+                </div>
+              `).join("") || `<div class="muted">No members.</div>`}
+            `}
+          `;
+          body.querySelectorAll("[data-sub]").forEach((b) => { b.onclick = () => { sub = b.dataset.sub; editingMemIdx = -1; draw(); }; });
+          const ciGo = document.getElementById("ci-go");
+          if (ciGo) ciGo.onclick = () => {
+            const v = document.getElementById("ci-in").value.trim().replace(/^GYMFLOW:/i, "").toLowerCase();
+            const m = state.members.find((x) => x.id.toLowerCase() === v || x.phone === v);
+            if (!m) { document.getElementById("ci-out").textContent = "Member not found."; return; }
+            m.attendanceDays = Number(m.attendanceDays || 0) + 1;
+            saveState();
+            document.getElementById("ci-out").innerHTML = `<span class="tag tag-ok">${esc(m.name)} Checked-in • Total ${m.attendanceDays}d</span>`;
+          };
+          const mAdd = document.getElementById("m-add");
+          if (mAdd) mAdd.onclick = () => {
+            const name = document.getElementById("m-name").value.trim(), phone = document.getElementById("m-phone").value.trim();
+            if (!name || !phone) { toast("Name & Phone required"); return; }
+            const id = `GM-${101 + state.members.length}`;
+            const location = document.getElementById("m-loc").value.trim();
+            state.members.push({ id, name, phone, location, packageName: "Monthly", monthlyFee: Number(document.getElementById("m-fee").value || 1000), weightKg: Number(document.getElementById("m-w").value || 0), heightCm: Number(document.getElementById("m-h").value || 0), daysLeft: Number(document.getElementById("m-d").value || 30), attendanceDays: 0, joined: new Date().toISOString().slice(0, 10), fees: {} });
+            saveState(); toast(`Added ${id}`); sub = "rem"; draw();
+          };
+          body.querySelectorAll("[data-em]").forEach((b) => { b.onclick = () => { editingMemIdx = Number(b.dataset.em); draw(); }; });
+          const emSave = document.getElementById("em-save");
+          if (emSave) emSave.onclick = () => {
+            const m = state.members[editingMemIdx];
+            if (m) {
+              m.name = document.getElementById("em-name").value.trim() || m.name;
+              m.phone = document.getElementById("em-phone").value.trim() || m.phone;
+              m.monthlyFee = Number(document.getElementById("em-fee").value || m.monthlyFee || 1000);
+              m.location = document.getElementById("em-loc").value.trim();
+              m.daysLeft = Number(document.getElementById("em-days").value ?? m.daysLeft ?? 0);
+              saveState(); toast("Member updated");
+            }
+            editingMemIdx = -1; draw();
+          };
+          const emCancel = document.getElementById("em-cancel");
+          if (emCancel) emCancel.onclick = () => { editingMemIdx = -1; draw(); };
+          body.querySelectorAll("[data-dm]").forEach((b) => { b.onclick = () => { state.members.splice(Number(b.dataset.dm), 1); saveState(); draw(); toast("Member removed"); }; });
+        };
+        draw();
+      } else if (mod === "fees") {
+        let sub = "pay";
+        let selectedMemberId = null;
+        let feeYear = feeKey.split("-")[0];
+        let feeQuery = "";
+        const monthList = [
+          ["01", "January"], ["02", "February"], ["03", "March"], ["04", "April"],
+          ["05", "May"], ["06", "June"], ["07", "July"], ["08", "August"],
+          ["09", "September"], ["10", "October"], ["11", "November"], ["12", "December"]
+        ];
+        const draw = () => {
+          const expiring = state.members.filter((m) => Number(m.daysLeft ?? 0) <= 5 || (m.fees && m.fees[feeKey]) !== "paid");
+          if (sub === "pay" && selectedMemberId) {
+            const m = state.members.find((x) => x.id === selectedMemberId);
+            if (!m) { selectedMemberId = null; draw(); return; }
+            m.fees = m.fees || {};
+            const paidMonths = monthList.filter(([k]) => m.fees[`${feeYear}-${k}`] === "paid");
+            const unlocked = paidMonths.length > 0;
+            body.innerHTML = `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <button class="btn" id="fee-back-list" type="button">← Members List</button>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="muted">Year:</span>
+                  <input class="field" id="f-year" type="number" min="2020" max="2035" value="${esc(feeYear)}" style="width:100px;padding:7px 10px;" />
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <strong style="font-size:1rem;">${esc(m.name)} (${esc(m.id)})</strong>
+                  <div class="muted">${esc(m.phone)}${m.location ? " • " + esc(m.location) : ""}</div>
+                </div>
+                <span class="tag ${unlocked ? "tag-ok" : "tag-warn"}">${paidMonths.length} Paid</span>
+              </div>
+              <div class="stack">
+                ${monthList.map(([k, label]) => {
+                  const mk = `${feeYear}-${k}`;
+                  const isPaid = m.fees[mk] === "paid";
+                  return `
+                    <div class="row">
+                      <div>
+                        <strong>${esc(label)} ${esc(feeYear)}</strong>
+                        <div class="muted" style="color:${isPaid ? "var(--ok-fg)" : "var(--warn-fg)"};">${isPaid ? "Paid" : "Unpaid / Due"}</div>
+                      </div>
+                      <button class="switch-btn ${isPaid ? "on" : ""}" data-sw="${esc(mk)}" type="button" aria-label="Toggle ${esc(label)} ${esc(feeYear)}"></button>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              <div class="grid-2">
+                <div><label class="label">Amount (${esc(state.currency)})</label><input class="field" id="f-a" type="number" value="${esc(m.monthlyFee || 1000)}" /></div>
+                <div><label class="label">Discount</label><input class="field" id="f-d" type="number" value="0" /></div>
+              </div>
+              <select class="select" id="f-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+              <div class="grid-2">
+                <button class="btn ${unlocked ? "btn-gold" : ""}" id="f-go" type="button" style="justify-content:center;" ${unlocked ? "" : 'disabled style="opacity:0.45;cursor:not-allowed;justify-content:center;"'}>
+                  ${unlocked ? `Cut Receipt (${paidMonths.length})` : "Cut Receipt (Locked)"}
+                </button>
+                <button class="btn ${unlocked ? "btn-emerald" : ""}" id="f-print" type="button" style="justify-content:center;" ${unlocked ? "" : 'disabled style="opacity:0.45;cursor:not-allowed;justify-content:center;"'}>
+                  ${unlocked ? "Print Receipt" : "Print (Locked)"}
+                </button>
+              </div>
+            `;
+            document.getElementById("fee-back-list").onclick = () => { selectedMemberId = null; draw(); };
+            document.getElementById("f-year").onchange = (e) => { feeYear = e.target.value.trim() || feeYear; draw(); };
+            body.querySelectorAll("[data-sw]").forEach((btn) => {
+              btn.onclick = () => {
+                const mk = btn.dataset.sw;
+                m.fees[mk] = m.fees[mk] === "paid" ? "due" : "paid";
+                saveState();
+                draw();
+                toast(`${mk} → ${m.fees[mk].toUpperCase()}`);
+              };
+            });
+            const goBtn = document.getElementById("f-go");
+            const printBtn = document.getElementById("f-print");
+            const buildReceipt = () => {
+              const total = Math.max(0, Number(document.getElementById("f-a").value || 0) - Number(document.getElementById("f-d").value || 0));
+              const joinedMonths = paidMonths.map(([k]) => `${feeYear}-${k}`).join(", ");
+              return { no: "RCP-" + String(Date.now()).slice(-5), date: new Date().toISOString().slice(0, 10), memberId: m.id, memberName: m.name, month: joinedMonths, method: document.getElementById("f-method").value, total };
+            };
+            if (goBtn && unlocked) {
+              goBtn.onclick = () => {
+                state.receipts.unshift(buildReceipt());
+                saveState();
+                toast(`Receipt saved for ${m.name}`);
+                sub = "history";
+                selectedMemberId = null;
+                draw();
+              };
+            }
+            if (printBtn && unlocked) {
+              printBtn.onclick = () => {
+                const r = buildReceipt();
+                state.receipts.unshift(r);
+                saveState();
+                printReceiptPopup(r);
+              };
+            }
+            return;
+          }
+
+          body.innerHTML = `
+            <div class="tab-strip">
+              <button class="tab-chip ${sub === "pay" ? "active" : ""}" data-sub="pay" type="button">Fees &amp; Switch</button>
+              <button class="tab-chip ${sub === "history" ? "active" : ""}" data-sub="history" type="button">Receipt History (${state.receipts.length})</button>
+              <button class="tab-chip ${sub === "due" ? "active" : ""}" data-sub="due" type="button">Due / Expiring (${expiring.length})</button>
+            </div>
+            ${sub === "pay" ? `
+              <input class="field" id="fq-in" value="${esc(feeQuery)}" placeholder="Search member by name, ID or address..." />
+              <div class="stack">
+                ${state.members
+                  .filter((m) => !feeQuery.trim() || `${m.name} ${m.id} ${m.phone} ${m.location || ""}`.toLowerCase().includes(feeQuery.trim().toLowerCase()))
+                  .map((m) => `
+                    <button class="mod-btn" data-pickm="${esc(m.id)}" type="button" style="display:flex;justify-content:space-between;align-items:center;">
+                      <div>
+                        <strong>${esc(m.name)} (${esc(m.id)})</strong>
+                        <div class="muted">${esc(m.phone)}${m.location ? " • " + esc(m.location) : ""}</div>
+                      </div>
+                      <span class="tag tag-ok">Open →</span>
+                    </button>
+                  `).join("") || `<div class="muted">No matching member.</div>`}
+              </div>
+            ` : sub === "history" ? `
+              ${state.receipts.length ? state.receipts.map((r, i) => `
+                <div class="row">
+                  <div>
+                    <strong>${esc(r.no)}</strong> • ${esc(r.memberName)}
+                    <div class="muted">${esc(r.month)} • ${esc(r.method)} • ${esc(r.total)} ${esc(state.currency)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <button class="btn btn-gold" data-reprint="${i}" type="button">Reprint</button>
+                    ${isOwner ? `<button class="btn btn-rose" data-dr="${i}" type="button">Del</button>` : ""}
+                  </div>
+                </div>
+              `).join("") : `<div class="muted">No receipts yet.</div>`}
+            ` : `
+              ${expiring.length ? expiring.map((m) => `
+                <div class="row">
+                  <div><strong>${esc(m.name)}</strong><div class="muted">${esc(m.id)} • ${esc(m.daysLeft ?? 0)}d left</div></div>
+                  <a class="btn btn-emerald" href="${waLink(m.phone, `আসসালামু আলাইকুম ${m.name}, ফি নবায়ন করুন।`)}" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+              `).join("") : `<div class="muted">All clear.</div>`}
+            `}
+          `;
+          body.querySelectorAll("[data-sub]").forEach((b) => { b.onclick = () => { sub = b.dataset.sub; draw(); }; });
+          const fq = document.getElementById("fq-in");
+          if (fq) fq.oninput = (e) => { feeQuery = e.target.value; draw(); };
+          body.querySelectorAll("[data-pickm]").forEach((b) => { b.onclick = () => { selectedMemberId = b.dataset.pickm; draw(); }; });
+          body.querySelectorAll("[data-reprint]").forEach((b) => { b.onclick = () => { const r = state.receipts[Number(b.dataset.reprint)]; if (r) printReceiptPopup(r); }; });
+          body.querySelectorAll("[data-dr]").forEach((b) => { b.onclick = () => { state.receipts.splice(Number(b.dataset.dr), 1); saveState(); draw(); }; });
+        };
+        draw();
+      } else if (mod === "pt") {
+        let sub = "trainers";
+        let editingTrainerIdx = -1;
+        const draw = () => {
+          body.innerHTML = `
+            <div class="tab-strip">
+              <button class="tab-chip ${sub === "trainers" ? "active" : ""}" data-sub="trainers" type="button">Trainers / Edit PT (${state.trainers.length})</button>
+              <button class="tab-chip ${sub === "bookings" ? "active" : ""}" data-sub="bookings" type="button">PT Bookings (${state.ptBookings.length})</button>
+            </div>
+            ${sub === "trainers" ? `
+              <div class="row" style="flex-direction:column;align-items:stretch;gap:8px;border:1px dashed var(--gold);">
+                <strong style="color:var(--gold);font-size:0.86rem;">+ Add New PT / Trainer</strong>
+                <input class="field" id="tr-an" placeholder="Trainer Name" />
+                <div class="grid-2">
+                  <input class="field" id="tr-as" placeholder="Shift (e.g. Morning Male)" />
+                  <input class="field" id="tr-asp" placeholder="Specialty (e.g. Fat Loss)" />
+                </div>
+                <button class="btn btn-gold" id="tr-add" type="button" style="justify-content:center;">Add PT</button>
+              </div>
+              ${state.trainers.map((tr, i) => editingTrainerIdx === i ? `
+                <div class="row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                  <input class="field" id="tr-en" value="${esc(tr.name)}" placeholder="PT Name" />
+                  <div class="grid-2">
+                    <input class="field" id="tr-es" value="${esc(tr.shift)}" placeholder="Shift" />
+                    <input class="field" id="tr-esp" value="${esc(tr.specialty)}" placeholder="Specialty" />
+                  </div>
+                  <div class="grid-2">
+                    <button class="btn btn-emerald" id="tr-save" type="button" style="justify-content:center;">Save</button>
+                    <button class="btn" id="tr-cancel" type="button" style="justify-content:center;">Cancel</button>
+                  </div>
+                </div>
+              ` : `
+                <div class="row">
+                  <div><strong>${esc(tr.name)}</strong><div class="muted">${esc(tr.shift)} • ${esc(tr.specialty)}</div></div>
+                  <div style="display:flex;gap:6px;">
+                    <button class="btn" data-edittr="${i}" type="button">Edit Name</button>
+                    ${isOwner ? `<button class="btn btn-rose" data-deltr="${i}" type="button">Del</button>` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            ` : `
+              ${state.ptBookings.length ? state.ptBookings.map((b, i) => `
+                <div class="row">
+                  <div>
+                    <strong>${esc(b.memberName || "Member")} → ${esc(b.trainer)}</strong>
+                    <div class="muted">${esc(b.phone || "-")} • ${esc(b.time || b.date)}${b.note ? " • " + esc(b.note) : ""}</div>
+                    <div class="muted" style="font-size:0.72rem;">Booked on: ${esc(b.date)}</div>
+                  </div>
+                  <button class="btn btn-rose" data-dpt="${i}" type="button">Cancel</button>
+                </div>
+              `).join("") : `<div class="muted">No bookings yet.</div>`}
+            `}
+          `;
+          body.querySelectorAll("[data-sub]").forEach((b) => { b.onclick = () => { sub = b.dataset.sub; editingTrainerIdx = -1; draw(); }; });
+          const trAdd = document.getElementById("tr-add");
+          if (trAdd) trAdd.onclick = () => {
+            const name = document.getElementById("tr-an").value.trim();
+            if (!name) { toast("Trainer name required"); return; }
+            state.trainers.push({
+              name,
+              shift: document.getElementById("tr-as").value.trim() || "All Shift",
+              specialty: document.getElementById("tr-asp").value.trim() || "General Fitness"
+            });
+            saveState(); toast("New PT added"); draw();
+          };
+          body.querySelectorAll("[data-deltr]").forEach((b) => {
+            b.onclick = () => { state.trainers.splice(Number(b.dataset.deltr), 1); saveState(); toast("PT removed"); draw(); };
+          });
+          body.querySelectorAll("[data-edittr]").forEach((b) => { b.onclick = () => { editingTrainerIdx = Number(b.dataset.edittr); draw(); }; });
+          const trSave = document.getElementById("tr-save");
+          if (trSave) trSave.onclick = () => {
+            const tr = state.trainers[editingTrainerIdx];
+            if (tr) {
+              tr.name = document.getElementById("tr-en").value.trim() || tr.name;
+              tr.shift = document.getElementById("tr-es").value.trim() || tr.shift;
+              tr.specialty = document.getElementById("tr-esp").value.trim() || tr.specialty;
+              saveState();
+              toast("PT updated");
+            }
+            editingTrainerIdx = -1;
+            draw();
+          };
+          const trCancel = document.getElementById("tr-cancel");
+          if (trCancel) trCancel.onclick = () => { editingTrainerIdx = -1; draw(); };
+          body.querySelectorAll("[data-dpt]").forEach((b) => { b.onclick = () => { state.ptBookings.splice(Number(b.dataset.dpt), 1); saveState(); draw(); }; });
+        };
+        draw();
+      } else if (mod === "content") {
+        let sub = "notices";
+        const draw = () => {
+          body.innerHTML = `
+            <div class="tab-strip">
+              <button class="tab-chip ${sub === "notices" ? "active" : ""}" data-sub="notices" type="button">Live Notices</button>
+              ${isOwner ? `
+                <button class="tab-chip ${sub === "routine" ? "active" : ""}" data-sub="routine" type="button">Weekly Routine</button>
+                <button class="tab-chip ${sub === "diet" ? "active" : ""}" data-sub="diet" type="button">Diet Plans</button>
+                <button class="tab-chip ${sub === "timings" ? "active" : ""}" data-sub="timings" type="button">Gym Timings</button>
+                <button class="tab-chip ${sub === "branding" ? "active" : ""}" data-sub="branding" type="button">Tagline &amp; About</button>
+              ` : ""}
+            </div>
+            ${sub === "notices" ? `
+              <input class="field" id="n-t" placeholder="Title" />
+              <textarea class="textarea" id="n-b" rows="2" placeholder="Body"></textarea>
+              <button class="btn btn-gold" id="n-add" type="button">Publish</button>
+              ${state.notices.map((n, i) => `<div class="row"><div><strong>${esc(n.title)}</strong><div class="muted">${esc(n.body)}</div></div>${isOwner ? `<button class="btn btn-rose" data-dn="${i}" type="button">Del</button>` : ""}</div>`).join("")}
+            ` : sub === "routine" ? `
+              ${state.routine.map((r, i) => `<div class="row" style="flex-direction:column;align-items:stretch;"><strong>${esc(r.day)}</strong><input class="field" data-rf="${i}" value="${esc(r.focus)}" /><input class="field" data-rt="${i}" value="${esc(r.timing)}" /></div>`).join("")}
+              <button class="btn btn-gold" id="r-save" type="button">Save Routine</button>
+            ` : sub === "diet" ? `
+              ${state.dietPlans.map((d, i) => `
+                <div class="row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                  <input class="field" data-dg="${i}" value="${esc(d.goal)}" placeholder="Goal (e.g. Fat Loss)" />
+                  <textarea class="textarea" data-dm="${i}" rows="2" placeholder="Meals plan">${esc(d.meals)}</textarea>
+                </div>
+              `).join("")}
+              <button class="btn btn-gold" id="d-save" type="button">Save Diet Plans</button>
+            ` : sub === "timings" ? `
+              ${state.timings.map((s, i) => `<div class="row" style="flex-direction:column;align-items:stretch;"><input class="field" data-tl="${i}" value="${esc(s.label)}" /><input class="field" data-tt="${i}" value="${esc(s.time)}" /></div>`).join("")}
+              <button class="btn btn-gold" id="t-save" type="button">Save Timings</button>
+            ` : `
+              <label class="label">Slide 1 — Tagline</label><textarea class="textarea" id="b-t" rows="2">${esc(state.tagline)}</textarea>
+              <label class="label">Slide 1 — About</label><textarea class="textarea" id="b-a" rows="2">${esc(state.aboutGym)}</textarea>
+              <label class="label">Slide 2 — Title</label><input class="field" id="s2-t" value="${esc((state.heroSlides && state.heroSlides[0] ? state.heroSlides[0].title : DEFAULT_STATE.heroSlides[0].title))}" />
+              <label class="label">Slide 2 — Subtitle</label><input class="field" id="s2-s" value="${esc((state.heroSlides && state.heroSlides[0] ? state.heroSlides[0].sub : DEFAULT_STATE.heroSlides[0].sub))}" />
+              <label class="label">Slide 2 — Description</label><input class="field" id="s2-d" value="${esc((state.heroSlides && state.heroSlides[0] ? state.heroSlides[0].desc : DEFAULT_STATE.heroSlides[0].desc))}" />
+              <label class="label">Slide 3 — Title</label><input class="field" id="s3-t" value="${esc((state.heroSlides && state.heroSlides[1] ? state.heroSlides[1].title : DEFAULT_STATE.heroSlides[1].title))}" />
+              <label class="label">Slide 3 — Subtitle</label><input class="field" id="s3-s" value="${esc((state.heroSlides && state.heroSlides[1] ? state.heroSlides[1].sub : DEFAULT_STATE.heroSlides[1].sub))}" />
+              <label class="label">Slide 3 — Description</label><input class="field" id="s3-d" value="${esc((state.heroSlides && state.heroSlides[1] ? state.heroSlides[1].desc : DEFAULT_STATE.heroSlides[1].desc))}" />
+              <button class="btn btn-gold" id="b-save" type="button">Save All Slides &amp; About</button>
+            `}
+          `;
+          body.querySelectorAll("[data-sub]").forEach((b) => { b.onclick = () => { sub = b.dataset.sub; draw(); }; });
+          const nAdd = document.getElementById("n-add");
+          if (nAdd) nAdd.onclick = () => {
+            const t = document.getElementById("n-t").value.trim(), b = document.getElementById("n-b").value.trim();
+            if (!t || !b) return;
+            state.notices.unshift({ id: "n-" + Date.now(), title: t, body: b, date: new Date().toISOString().slice(0, 10) });
+            saveState(); draw();
+          };
+          body.querySelectorAll("[data-dn]").forEach((b) => { b.onclick = () => { state.notices.splice(Number(b.dataset.dn), 1); saveState(); draw(); }; });
+          const rSave = document.getElementById("r-save");
+          if (rSave) rSave.onclick = () => { state.routine.forEach((r, i) => { r.focus = body.querySelector(`[data-rf="${i}"]`).value.trim() || r.focus; r.timing = body.querySelector(`[data-rt="${i}"]`).value.trim() || r.timing; }); saveState(); toast("Routine saved"); };
+          const dSave = document.getElementById("d-save");
+          if (dSave) dSave.onclick = () => {
+            state.dietPlans.forEach((d, i) => {
+              d.goal = body.querySelector(`[data-dg="${i}"]`).value.trim() || d.goal;
+              d.meals = body.querySelector(`[data-dm="${i}"]`).value.trim() || d.meals;
+            });
+            saveState();
+            toast("Diet plans saved");
+          };
+          const tSave = document.getElementById("t-save");
+          if (tSave) tSave.onclick = () => { state.timings.forEach((s, i) => { s.label = body.querySelector(`[data-tl="${i}"]`).value.trim() || s.label; s.time = body.querySelector(`[data-tt="${i}"]`).value.trim() || s.time; }); saveState(); toast("Timings saved"); };
+          const bSave = document.getElementById("b-save");
+          if (bSave) bSave.onclick = () => {
+            state.tagline = document.getElementById("b-t").value.trim() || state.tagline;
+            state.aboutGym = document.getElementById("b-a").value.trim() || state.aboutGym;
+            state.heroSlides = [
+              {
+                title: document.getElementById("s2-t").value.trim() || DEFAULT_STATE.heroSlides[0].title,
+                sub: document.getElementById("s2-s").value.trim() || DEFAULT_STATE.heroSlides[0].sub,
+                desc: document.getElementById("s2-d").value.trim() || DEFAULT_STATE.heroSlides[0].desc
+              },
+              {
+                title: document.getElementById("s3-t").value.trim() || DEFAULT_STATE.heroSlides[1].title,
+                sub: document.getElementById("s3-s").value.trim() || DEFAULT_STATE.heroSlides[1].sub,
+                desc: document.getElementById("s3-d").value.trim() || DEFAULT_STATE.heroSlides[1].desc
+              }
+            ];
+            saveState(); toast("All slide texts saved");
+          };
+        };
+        draw();
+      } else if (mod === "accounting") {
+        const inc = state.receipts.reduce((s, r) => s + Number(r.total || 0), 0);
+        const exp = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+        body.innerHTML = `
+          <div class="stats"><div class="stat"><div class="stat-k">Income</div><div class="stat-v">${inc}</div></div><div class="stat"><div class="stat-k">Expense</div><div class="stat-v">${exp}</div></div><div class="stat"><div class="stat-k">Profit</div><div class="stat-v">${inc - exp}</div></div></div>
+          <div class="grid-2"><input class="field" id="e-t" placeholder="Expense" /><input class="field" id="e-a" type="number" placeholder="Amount" /></div>
+          <button class="btn btn-gold" id="e-add" type="button">Add Expense</button>
+          ${state.expenses.map((e, i) => `<div class="row"><span>${esc(e.title)}</span><button class="btn btn-rose" data-de="${i}" type="button">${esc(e.amount)} ✕</button></div>`).join("")}
+        `;
+        document.getElementById("e-add").onclick = () => {
+          const t = document.getElementById("e-t").value.trim(), a = Number(document.getElementById("e-a").value || 0);
+          if (!t || !a) return;
+          state.expenses.unshift({ title: t, amount: a, date: new Date().toISOString().slice(0, 10) });
+          saveState(); renderModulePage(container);
+        };
+        body.querySelectorAll("[data-de]").forEach((b) => { b.onclick = () => { state.expenses.splice(Number(b.dataset.de), 1); saveState(); renderModulePage(container); }; });
+      } else if (mod === "system") {
+        let sub = "devices";
+        let dTab = "installed";
+        let editingDevId = null;
+        state.devicesList = Array.isArray(state.devicesList) ? state.devicesList : [];
+        const currentDevId = localStorage.getItem("gymflow_device_id") || "DEV-LOCAL";
+        const draw = () => {
+          const installedList = state.devicesList.filter((d) => d.installed);
+          const list = dTab === "installed" ? installedList : state.devicesList;
+          const blockedCount = state.devicesList.filter((d) => state.blockedDevices.includes(d.id)).length;
+          body.innerHTML = `
+            <div class="tab-strip">
+              <button class="tab-chip ${sub === "devices" ? "active" : ""}" data-sub="devices" type="button">Device Control</button>
+              <button class="tab-chip ${sub === "pin" ? "active" : ""}" data-sub="pin" type="button">PINs</button>
+              <button class="tab-chip ${sub === "backup" ? "active" : ""}" data-sub="backup" type="button">Backup / Excel</button>
+              <button class="tab-chip ${sub === "customize" ? "active" : ""}" data-sub="customize" type="button">Customizer</button>
+              <button class="tab-chip ${sub === "logs" ? "active" : ""}" data-sub="logs" type="button">Audit Logs</button>
+            </div>
+            ${sub === "devices" ? `
+              <div class="grid-2">
+                <div class="stat" style="border-left:3px solid #10b981;"><div class="stat-k">Installed (PWA)</div><div class="stat-v" style="font-size:1.35rem;">${installedList.length}</div></div>
+                <div class="stat" style="border-left:3px solid var(--gold);"><div class="stat-k">Visits / Blocked</div><div class="stat-v" style="font-size:1.35rem;">${state.devicesList.length} / ${blockedCount}</div></div>
+              </div>
+              <div class="grid-2">
+                <button class="btn ${dTab === "installed" ? "btn-gold" : ""}" id="dt-inst" type="button" style="justify-content:center;">Installed (${installedList.length})</button>
+                <button class="btn ${dTab === "all" ? "btn-gold" : ""}" id="dt-all" type="button" style="justify-content:center;">Access Logs (${state.devicesList.length})</button>
+              </div>
+              ${list.length ? list.map((d) => {
+                const blocked = state.blockedDevices.includes(d.id);
+                const isThis = d.id === currentDevId;
+                const devType = d.type || (/android/i.test(d.name || "") ? "Android Phone" : /iphone|ipad|ios/i.test(d.name || "") ? "iPhone / iPad" : "Windows PC");
+                const isEditing = editingDevId === d.id;
+                return `
+                  <div class="row" style="flex-direction:column;align-items:stretch;gap:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                      <div style="display:flex;flex-direction:column;gap:3px;flex:1;">
+                        ${isEditing ? `
+                          <input class="field" id="dev-name-inp" value="${esc(d.name || d.id)}" placeholder="Enter device name..." />
+                          <div class="grid-2" style="margin-top:6px;">
+                            <button class="btn btn-emerald" id="dev-name-save" type="button" style="justify-content:center;">Save Name</button>
+                            <button class="btn" id="dev-name-cancel" type="button" style="justify-content:center;">Cancel</button>
+                          </div>
+                        ` : `
+                          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <strong style="font-size:0.95rem;">${esc(d.name || d.id)}</strong>
+                            ${isThis ? `<span class="tag tag-ok" style="font-size:0.65rem;padding:2px 8px;">This Device</span>` : ""}
+                          </div>
+                        `}
+                        <div class="muted" style="font-size:0.78rem;">Type: ${esc(devType)} • ${d.installed ? "Installed (PWA)" : "Browser Visit"}</div>
+                        <div class="muted" style="font-size:0.76rem;">ID: ${esc(d.id)}</div>
+                        <div style="font-size:0.76rem;font-weight:700;color:#10b981;">Date &amp; Time (BD): ${esc(d.lastSeen || "-")}</div>
+                      </div>
+                      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                        <button class="btn btn-rose" data-ddel="${esc(d.id)}" type="button" style="padding:4px 10px;font-size:0.72rem;border-radius:10px;">Delete</button>
+                        <span class="tag ${blocked ? "tag-warn" : "tag-ok"}">${blocked ? "Blocked" : "Allowed"}</span>
+                      </div>
+                    </div>
+                    ${!isEditing ? `
+                      <div class="grid-2" style="gap:8px;">
+                        <button class="btn" data-dedit="${esc(d.id)}" type="button" style="justify-content:center;">Edit Name</button>
+                        <button class="btn ${blocked ? "btn-emerald" : "btn-rose"}" data-dtog="${esc(d.id)}" type="button" style="justify-content:center;">${blocked ? "Unblock Device" : "Block Device"}</button>
+                      </div>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("") : `<div class="muted">No devices found.</div>`}
+            ` : sub === "pin" ? `
+              <label class="label">Owner PIN</label><input class="field" id="p-o" value="${esc(state.adminPin)}" />
+              <label class="label">Staff PIN</label><input class="field" id="p-s" value="${esc(state.staffPin)}" />
+              <button class="btn btn-gold" id="p-save" type="button">Update PINs</button>
+            ` : sub === "backup" ? `
+              <div class="grid-2">
+                <button class="btn btn-gold" id="bk-dl" type="button">Download JSON</button>
+                <button class="btn btn-emerald" id="bk-xls" type="button">Download Excel (.csv)</button>
+              </div>
+              <textarea class="textarea" id="bk-in" rows="4" placeholder="Paste JSON..."></textarea>
+              <button class="btn" id="bk-rs" type="button">Restore</button>
+            ` : sub === "customize" ? `
+              <label class="label">Gym Name</label><input class="field" id="c-n" value="${esc(state.gymName)}" />
+              <label class="label">Logo</label><input class="field" id="c-l" maxlength="4" value="${esc(state.logoText)}" />
+              <label class="label">Currency</label><input class="field" id="c-c" value="${esc(state.currency)}" />
+              <button class="btn btn-gold" id="c-save" type="button">Save Changes</button>
+            ` : `
+              ${state.auditLogs.length ? state.auditLogs.map((l) => `<div class="row"><span>${esc(l.action)}</span><span class="muted">${esc(l.ts)}</span></div>`).join("") : `<div class="muted">No logs.</div>`}
+            `}
+          `;
+          body.querySelectorAll("[data-sub]").forEach((b) => { b.onclick = () => { sub = b.dataset.sub; editingDevId = null; draw(); }; });
+          const dtInst = document.getElementById("dt-inst");
+          if (dtInst) dtInst.onclick = () => { dTab = "installed"; draw(); };
+          const dtAll = document.getElementById("dt-all");
+          if (dtAll) dtAll.onclick = () => { dTab = "all"; draw(); };
+          body.querySelectorAll("[data-dedit]").forEach((b) => { b.onclick = () => { editingDevId = b.dataset.dedit; draw(); }; });
+          const dSave = document.getElementById("dev-name-save");
+          if (dSave) dSave.onclick = () => {
+            const dev = state.devicesList.find((x) => x.id === editingDevId);
+            const val = document.getElementById("dev-name-inp").value.trim();
+            if (dev && val) { dev.name = val; saveState(); toast("Device name updated"); }
+            editingDevId = null; draw();
+          };
+          const dCancel = document.getElementById("dev-name-cancel");
+          if (dCancel) dCancel.onclick = () => { editingDevId = null; draw(); };
+          body.querySelectorAll("[data-dtog]").forEach((b) => {
+            b.onclick = () => {
+              const id = b.dataset.dtog;
+              const blocked = state.blockedDevices.includes(id);
+              state.blockedDevices = blocked ? state.blockedDevices.filter((x) => x !== id) : [...state.blockedDevices, id];
+              saveState(); draw();
+            };
+          });
+          body.querySelectorAll("[data-ddel]").forEach((b) => {
+            b.onclick = () => {
+              const id = b.dataset.ddel;
+              state.devicesList = state.devicesList.filter((x) => x.id !== id);
+              state.blockedDevices = state.blockedDevices.filter((x) => x !== id);
+              saveState(); draw(); toast("Device deleted");
+            };
+          });
+          const pSave = document.getElementById("p-save");
+          if (pSave) pSave.onclick = () => { state.adminPin = document.getElementById("p-o").value.trim() || state.adminPin; state.staffPin = document.getElementById("p-s").value.trim() || state.staffPin; saveState(); toast("PINs updated"); };
+          const bkDl = document.getElementById("bk-dl");
+          if (bkDl) bkDl.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "gymflow-backup.json"; a.click(); };
+          const bkXls = document.getElementById("bk-xls");
+          if (bkXls) bkXls.onclick = () => {
+            const rows = [["ID", "Name", "Phone", "Location", "Package", "MonthlyFee", "DaysLeft", "Attendance", "Joined"]];
+            state.members.forEach((m) => rows.push([m.id, m.name, m.phone, m.location || "", m.packageName || "", m.monthlyFee || 0, m.daysLeft || 0, m.attendanceDays || 0, m.joined || ""]));
+            const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+            a.download = "gymflow-members.csv"; a.click(); toast("Excel (.csv) Downloaded");
+          };
+          const bkRs = document.getElementById("bk-rs");
+          if (bkRs) bkRs.onclick = () => { try { state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(document.getElementById("bk-in").value) }; saveState(); toast("Restored"); draw(); } catch (_) { toast("Invalid JSON"); } };
+          const cSave = document.getElementById("c-save");
+          if (cSave) cSave.onclick = () => { state.gymName = document.getElementById("c-n").value.trim() || "GYMFLOW PRO"; state.logoText = document.getElementById("c-l").value.trim() || "GF"; state.currency = document.getElementById("c-c").value.trim() || "BDT"; saveState(); render(); toast("Saved"); };
+        };
+        draw();
+      }
+    }
+
+    document.querySelectorAll("#nav-pills .nav-pill").forEach((b) => { b.onclick = () => { currentTab = b.dataset.tab; isAdmin = false; activeMod = null; render(); }; });
+
+    document.getElementById("admin-btn").onclick = () => {
+      if (isAdmin) { isAdmin = false; activeMod = null; render(); return; }
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-modal").classList.add("open");
+      setTimeout(() => document.getElementById("pin-input").focus(), 60);
+    };
+
+    const closePin = () => document.getElementById("pin-modal").classList.remove("open");
+    document.getElementById("close-pin").onclick = closePin;
+    document.getElementById("cancel-pin").onclick = closePin;
+
+    const submitPin = () => {
+      const val = document.getElementById("pin-input").value.trim();
+      if (val === state.adminPin) { role = "owner"; isAdmin = true; activeMod = null; closePin(); render(); toast("Owner Console unlocked"); }
+      else if (val === state.staffPin) { role = "staff"; isAdmin = true; activeMod = null; closePin(); render(); toast("Staff Console unlocked"); }
+      else { toast("Invalid PIN"); }
+    };
+    document.getElementById("submit-pin").onclick = submitPin;
+    document.getElementById("pin-input").onkeydown = (e) => { if (e.key === "Enter") submitPin(); };
+
+    document.getElementById("close-mod").onclick = () => document.getElementById("mod-modal").classList.remove("open");
+    document.getElementById("close-qr").onclick = () => document.getElementById("qr-modal").classList.remove("open");
+
+    logDeviceAccess(false);
+    render();
+
+    const splash = document.getElementById("intro-splash");
+    if (splash) {
+      document.getElementById("splash-badge").textContent = state.logoText || "GF";
+      document.getElementById("splash-title").textContent = state.gymName || "GYMFLOW PRO";
+      setTimeout(() => {
+        splash.classList.add("slide-out");
+        setTimeout(() => splash.remove(), 700);
+      }, 950);
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-messaging.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCCmWbmVsThG1rHgdvDpWZJoDNagIIyyS4",
+      authDomain: "gymflow-pro-ee137.firebaseapp.com",
+      projectId: "gymflow-pro-ee137",
+      storageBucket: "gymflow-pro-ee137.firebasestorage.app",
+      messagingSenderId: "788154221676",
+      appId: "1:788154221676:web:93e9cbeea7386312734449"
+    };
+
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const messaging = getMessaging(app);
+
+    let swReg = null;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("./firebase-messaging-sw.js")
+        .then((registration) => {
+          swReg = registration;
+          console.log("SW Registered:", registration.scope);
+        })
+        .catch((err) => {
+          console.error("SW Registration Failed:", err);
+        });
+    }
+
+    onMessage(messaging, (payload) => {
+      const title = payload.notification?.title || "GymFlow Pro Alert";
+      const body = payload.notification?.body || "নতুন আপডেট এসেছে।";
+      state.liveAlerts = Array.isArray(state.liveAlerts) ? state.liveAlerts : [];
+      state.liveAlerts.unshift({ title, body, time: new Date().toLocaleTimeString("en-BD") });
+      saveState();
+      toast(`${title}: ${body}`);
+      if (currentTab === "notifications" && !isAdmin) render();
+    });
+
+    window.gymflowEnablePush = async () => {
+      if (!("Notification" in window)) {
+        toast("Browser does not support notifications");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") {
+        toast("Notification permission denied");
+        return;
+      }
+      try {
+        const registration = swReg || (await navigator.serviceWorker.ready);
+        const token = await getToken(messaging, { serviceWorkerRegistration: registration });
+        if (token) {
+          localStorage.setItem("gymflow_fcm_token", token);
+          toast("Push enabled!");
+        } else {
+          toast("Push permission granted (VAPID key needed for token)");
+        }
+      } catch (err) {
+        console.error("FCM getToken error:", err);
+        toast("Push enabled; check VAPID key if needed");
+      }
+      if (currentTab === "notifications" && !isAdmin) render();
+    };
+  </script>
+</body>
+</html>
